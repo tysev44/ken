@@ -1,0 +1,74 @@
+:root {
+  --c1: hsl(210 90% 62%); /* blue */
+  --c2: hsl(280 70% 72%); /* purple */
+  --blend: 10%;
+}
+
+.wrap {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.25rem;
+  max-width: 460px;
+  margin: 2rem auto;
+  font-family: system-ui, sans-serif;
+}
+
+.box {
+  width: 200px;
+  height: 200px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  position: relative;
+  overflow: hidden;
+}
+
+.box::after {
+  content: attr(data-label);
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  font-size: 12px;
+  opacity: 0.75;
+  background: rgba(255, 255, 255, 0.6);
+  padding: 0.15rem 0.45rem;
+  border-radius: 0.4rem;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* LEFT BOX: old way -> stop jumps */
+.old {
+  --old-stop: 20%;
+  background: linear-gradient(
+    135deg,
+    var(--c1) 0%,
+    var(--c1) calc(var(--old-stop) - var(--blend)),
+    var(--c2) calc(var(--old-stop) + var(--blend)),
+    var(--c2) 100%
+  );
+  transition: --old-stop 0.5s ease; /* discrete jump */
+}
+.old:hover {
+  --old-stop: 60%;
+}
+
+/* RIGHT BOX: stop animates smoothly */
+@property --new-stop {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 20%;
+}
+.reg {
+  --new-stop: 20%;
+  background: linear-gradient(
+    135deg,
+    var(--c1) 0%,
+    var(--c1) calc(var(--new-stop) - var(--blend)),
+    var(--c2) calc(var(--new-stop) + var(--blend)),
+    var(--c2) 100%
+  );
+  transition: --new-stop 0.5s ease; /* smooth animation */
+}
+.reg:hover {
+  --new-stop: 60%;
+}

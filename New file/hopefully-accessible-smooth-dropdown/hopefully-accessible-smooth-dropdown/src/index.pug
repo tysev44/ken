@@ -1,0 +1,32 @@
+// there's no jaguar emoji?! 🙀 
+- let cats = { tiger: '🐯', lion: '🦁', jaguar: '🐆', leopard: '🐆' };
+- let o = Object.entries(cats);
+
+div.component(style=`--n: ${o.length}`)
+	button.toggler.visual-item(aria-expanded='false' aria-controls='cats-menu')
+		// in a real project, this would be an SVG
+		span.ico(aria-hidden='true') 😼
+		span cats
+	// found out about inert attribute from
+	// https://codepen.io/aardrian/pen/jOvRWbP?editors=1000
+	// then looked it up
+	// https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/inert
+	ul#cats-menu(inert)
+		- o.forEach((c, i) => {
+			- let [k, v] = c;
+			li.visual-item(style=`--i: ${i}`)
+				// in a real project, this would be an SVG
+				span.ico(aria-hidden='true') #{v}
+				span #{k}
+				// this would open a submenu if we had one
+				// but we don't, so it's disabled 
+				// and hdden from screenreaders
+				// if you do add a submenu, 
+				// remove first two attributes
+				// and give submenu an id identical
+				// to this button's area-controls
+				button.toggler(disabled aria-hidden='true' 
+											 aria-label=`open ${k} submenu` 
+											 aria-expanded='false'
+											 aria-controls=`${k}-submenu`) ➜
+		- })

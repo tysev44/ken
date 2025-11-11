@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>3D Computer </title>
+  <script src="https://threejsfundamentals.org/threejs/resources/threejs/r105/three.min.js"></script>
+<script src="https://threejsfundamentals.org/threejs/resources/threejs/r105/js/controls/OrbitControls.js"></script>
+<script src="https://threejsfundamentals.org/threejs/resources/threejs/r105/js/loaders/GLTFLoader.js"></script>
+<script src="https://threejsfundamentals.org/threejs/resources/threejs/r105/js/loaders/RGBELoader.js"></script><link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/modern-normalize/3.0.1/modern-normalize.min.css'><link rel="stylesheet" href="./style.css">
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<div id="app"></div>
+<div class="loading" id="loading">
+  <div class="loading__card">
+    <div class="loading__title">Loading…</div>
+    <div class="loading__progress-wrap">
+      <div class="loading__progress" id="progress"></div>
+    </div>
+    <div class="loading__progress-text" id="progressText">0%</div>
+  </div>
+</div>
+<div class="scroller"></div>
+<div class="label">Scroll to move camera <code>lookAt</code> target</div>
+<!-- partial -->
+  <script src='https://unpkg.com/gsap@3/dist/gsap.min.js'></script>
+<script src='https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js'></script><script  src="./script.js"></script>
+
+</body>
+</html>

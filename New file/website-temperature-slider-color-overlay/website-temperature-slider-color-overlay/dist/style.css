@@ -1,0 +1,221 @@
+:root {
+    /* vars */
+}
+
+
+
+#kelvin {
+    
+    --border: 5px;
+    --radius: 1.5rem;
+    
+    height: calc( 5rem + var(--border) * 2 );
+    padding: 0 calc( var(--radius) * 0.75 );
+    border-radius: 1.5rem;
+    background: linear-gradient(
+        to right,
+        #fcc47b,
+        #fbf9f5 50% 54%,
+        #daedf8
+    );
+    box-shadow:
+        inset 0 0 0 var(--border) white,
+        0 0 0 0.66px hsl(0 0 0 / 0.1),
+        0px 12px 25px rgba(0, 0, 0, 0.075) , 
+        0px 4px 10px rgba(0, 0, 0, 0.025);
+    
+    z-index: 2;
+    
+    & .rangeSlider {
+        
+        --range-slider: transparent;
+        --range-pip: hsl(220 20% 50% / 0.4);
+        --range-pip-active: hsl(220 20% 50% / 0.8);
+        --range-pip-text: light-dark( hsl(220 20% 30% / 0.7),  hsl(220 20% 80% / 0.7) );
+        --range-pip-active-text: light-dark( hsl(220 20% 20% / 0.9), hsl(220 20% 90% / 0.9) );
+        --range-pip-hover-text: light-dark( hsl(220 20% 30% / 0.8), hsl(220 20% 85% / 0.8) );
+        --slider-light-accent: #87b9ff;
+        --slider-light-accent-100: #87b9ff;
+        
+        height: 100%;
+        margin: 0;
+        border-radius: var(--radius);
+        
+        .rangeLimit {
+            display: none;
+        }
+        
+        & .rangeHandle {
+            
+            width: 27px;
+            height: 47px;
+            top: 50%;
+            
+            background: var(--slider-accent);
+            border-radius: .5rem;
+            box-shadow:
+                inset 0 0 0 3px white,
+                0 0 0 0.66px hsl(0 0 0 / 0.1),
+                0 2px 4px 0 hsl(0 0 0 / 0.05),
+                0 3px 8px 2px hsl(0 0 0 / 0.05);
+            
+            &::before {
+                border-radius: inherit;
+            }
+            
+        }
+        
+        & .rangeNub {
+            display: none;
+        }
+    
+        & .rangePips {
+            
+            bottom: var(--border);
+            border-radius: var(--radius);
+            mix-blend-mode: luminosity;
+            font-size: 1.5rem;
+
+            & .rsPip {
+
+                top: auto;
+                bottom: 0;
+                height: 0.875rem;
+                border-radius: 3px;
+                
+                &:nth-child(4n+3) {
+                    height: 1.25rem;
+                    width: 3px;
+                    translate: -1.5px 0;
+                }
+                
+                & .rsPipVal {
+                    top: auto;
+                    bottom: 0;
+                    transform: translate(-50%, 150%);
+                }
+                
+                &:not([data-val="2700"]):not([data-val="4900"]):not([data-val="6500"]) .rsPipVal {
+                    display: none;
+                }
+
+            }
+        }
+    }
+
+}
+
+.warm-overlay,
+.cold-overlay {
+    
+    background: light-dark( #daedf8, #daedf870 );
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    mix-blend-mode: color;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity .5s var(--cubic-out);
+}
+
+.warm-overlay {
+    
+    background: light-dark( #fcc47b, #fcc47b70 );
+    
+}
+
+
+
+
+
+
+
+
+
+
+
+
+:root {
+    
+    color-scheme: light dark;
+    
+    --bg-light: hsl(220, 16%, 94%);
+    --bg-light2: hsl(212, 50%, 92%);
+    --bg-dark: hsl(222, 16%, 16%);
+    --bg-dark2: hsl(222, 20%, 18%);
+    --fg-light: hsl(212 22% 26%);
+    --fg-dark: hsl(222, 39%, 95%);
+    --link-light: hsl(222, 95%, 60%);
+    --link-dark: hsl(222, 95%, 70%);
+    --link-light-hover: hsl(150, 90%, 50%);
+    --link-dark-hover: hsl(150, 95%, 70%);
+    --input-bg-light: hsl(from var(--bg-light) h 15% 100%);
+    --input-bg-dark: hsl(from var(--bg-dark) h 15% 10%);
+    --input-border-light: hsl(from var(--bg-light) h 15% 85%);
+    --input-border-dark: hsl(from var(--bg-light) h 15% 35%);
+    --labels-light: hsl(from var(--fg-light) h 20% 55%);
+    --labels-dark: hsl(from var(--fg-dark) h 20% 55%);
+    
+    /* color-scheme */
+    --bg: light-dark( var(--bg-light), var(--bg-dark) );
+    --bg2: light-dark( var(--bg-light2), var(--bg-dark2) );
+    --fg: light-dark( var(--fg-light), var(--fg-dark) ) ;
+    --link: light-dark( var(--link-light), var(--link-dark) );
+    --linkh: light-dark( var(--link-light-hover), var(--link-dark-hover) );
+    --labels: light-dark( var(--labels-light), var(--labels-dark) );  /* form labels */
+    --b: light-dark( var(--input-bg-light), var(--input-bg-dark) ); /* form element backgrounds */
+    --bor: light-dark( var(--input-border-light), var(--input-border-dark) ); /* form element shadows */
+    --tint: light-dark( hsl(160, 85%, 60%), hsl(260, 85%, 60%) );
+    --tint2: light-dark( hsl(200, 85%, 60%), hsl(300, 85%, 60%) );
+    
+    /* ease */
+    --cubic: cubic-bezier(0.66, 0, 0.34, 1);
+    --cubic-in: cubic-bezier(0.32, 0, 0.67, 0);
+    --cubic-out: cubic-bezier(0.33, 1, 0.68, 1);
+    --spring: linear(0, 0.008 1.1%, 0.034 2.3%, 0.134 4.9%, 0.264 7.3%, 0.683 14.3%, 0.797 16.5%, 0.89 18.6%, 0.967 20.7%, 1.027 22.8%, 1.073 25%, 1.104 27.3%, 1.123 30.6%, 1.119 34.3%, 1.018 49.5%, 0.988 58.6%, 0.985 65.2%, 1 84.5%, 1);
+    
+}
+
+/** extra stuff **/
+
+body, html, #app {
+    display: grid;
+    min-height: 100%;
+}
+
+body {
+    --dot-color: light-dark( 
+        hsl( from var(--bg) h s calc(l - 7) / 90%),
+        hsl( from var(--bg2) h s calc(l + 2) / 90%)
+    );
+    --bg-fade: light-dark(
+        var(--bg2),
+        var(--bg)
+    );
+    
+    background-color: var(--bg2);
+    background-image: 
+        radial-gradient( var(--dot-color) 1.25px, transparent 0px ),
+        linear-gradient(160deg, var(--bg), var(--bg-fade));
+    background-repeat: repeat, no-repeat;
+    background-size: 24px 24px, cover;
+    background-position: center;
+}
+
+#app {
+    min-height: 90svh;
+    width: min( 90svw, 640px );
+    margin: auto;
+}
+
+aside {
+    margin-top: auto;
+}
+
+h1 {
+    place-content: end;
+}
+
+p {
+    margin: 0.5em 0;
+}

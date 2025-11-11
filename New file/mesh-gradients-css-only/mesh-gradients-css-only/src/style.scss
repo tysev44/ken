@@ -1,0 +1,52 @@
+body {
+  margin: 0;
+  font: normal 700 36px sans-serif;
+  color: #fff;
+}
+.mesh {
+  height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+.mesh span {
+  padding: 100px;
+}
+.mesh01 {
+  background: conic-gradient(
+      at 90% 105%,
+      transparent 50%,
+      #f469a9 75%,
+      #ff917b 80%,
+      transparent
+    ),
+    conic-gradient(at 50% -5%, #65ead1 25%, #fcffc1, #f469a9 75%);
+}
+.mesh02 {
+  background: radial-gradient(MediumVioletRed, transparent),
+    linear-gradient(to left, rgba(yellow, 0.8), rgba(yellow, 0) 60%),
+    linear-gradient(to bottom left, rgba(red, 1), rgba(orange, 1));
+  background-blend-mode: screen;
+}
+.mesh03 {
+  background: linear-gradient(to right, rgba(lavender, 0.8), rgba(pink, 0) 60%),
+    radial-gradient(HotPink, transparent),
+    linear-gradient(rgba(blue, 1), rgba(pink, 1));
+}
+.mesh04 {
+  background: linear-gradient(
+      to bottom right,
+      rgba(lavender, 0.3),
+      rgba(pink, 0) 90%
+    ),
+    conic-gradient(
+      at 40% 115%,
+      transparent,
+      SlateBlue 20%,
+      #e6739f 70%,
+      rgba(#e6739f, 0.2),
+      transparent
+    ),
+    repeating-linear-gradient(30deg, SlateBlue, #790c5a, #f5f1da, #e3dfc8);
+  background-position: center 10%;
+}

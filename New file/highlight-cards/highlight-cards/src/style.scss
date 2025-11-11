@@ -1,0 +1,171 @@
+* {
+	border: 0;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+:root {
+	--hue: 27;
+	--sat: 69%;
+	--white: hsl(0, 0%, 100%);
+	--primary100: hsl(var(--hue), var(--sat), 87%);
+	--primary900: hsl(var(--hue), var(--sat), 7%);
+	--trans-dur: 0.3s;
+	color-scheme: light dark;
+	font-size: clamp(1rem, 0.9rem + 0.5vw, 1.5rem);
+}
+body {
+	background-color: light-dark(var(--primary100), var(--primary900));
+	color: light-dark(var(--primary900), var(--primary100));
+	display: grid;
+	font: 1em/1.5 Inter, sans-serif;
+	height: 100vh;
+	place-items: center;
+	transition:
+		background-color var(--trans-dur),
+		color var(--trans-dur);
+}
+.icon {
+	display: block;
+	width: 1em;
+	height: auto;
+}
+.card {
+	aspect-ratio: 1 / 1;
+	border-radius: 1.25em;
+	font-weight: 300;
+	flex-direction: column;
+	justify-content: space-between;
+	overflow: hidden;
+	padding: 1.25em;
+	width: 100%;
+	max-width: 100%;
+
+	&,
+	&__header,
+	&__content {
+		display: flex;
+		position: relative;
+	}
+	&__header,
+	&__content {
+		color: var(--white);
+	}
+	&__header {
+		gap: 0.75em;
+		justify-content: space-between;
+	}
+	&__content {
+		flex-direction: column;
+	}
+	&__bg {
+		color: currentColor;
+		display: block;
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: auto;
+	}
+	&__label {
+		font-size: 1.25em;
+	}
+	&__category {
+		flex-shrink: 0;
+		position: relative;
+		height: 3.755em;
+		width: 3.755em;
+
+		&-icon {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			width: 30%;
+			transform: translate(-50%, -50%);
+		}
+		.icon {
+			width: 100%;
+		}
+	}
+	&__title,
+	&__description {
+		--clamp-title: 1;
+		--clamp-desc: 2;
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	&__title {
+		font: {
+			family: "Kaisei Tokumin", serif;
+			weight: 400;
+			size: 2em;
+		};
+		-webkit-line-clamp: var(--clamp-title);
+		line-clamp: var(--clamp-title);
+		margin: 0 0 0.25em;
+	}
+	&__description {
+		font-size: 1.25em;
+		-webkit-line-clamp: var(--clamp-desc);
+		line-clamp: var(--clamp-desc);
+		line-height: 1.2;
+		margin-bottom: 1.6em;
+		opacity: 0.9;
+	}
+	&__stats,
+	&__rating,
+	&__completion {
+		display: flex;
+		align-items: center;
+	}
+	&__stats {
+		gap: 1em;
+	}
+	&__rating,
+	&__completion {
+		font-weight: 400;
+		gap: 0.5em;
+	}
+	&-grid {
+		display: grid;
+		gap: 0.5em;
+		padding: 0.75em;
+		max-width: 54em;
+	}
+}
+
+/* Tablet */
+@media (min-width: 600px) {
+	.card {
+		&-grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+	.card {
+		&:nth-child(4n + 1),
+		&:nth-child(4n + 2) {
+			font-size: 0.5em;
+		}
+		&:nth-child(3) {
+			grid-column: span 2;
+			grid-row: span 2;
+		}
+		&:nth-child(4) {
+			grid-column: 1 / span 2;
+			grid-row: 2 / span 2;
+		}
+		&:nth-child(6) {
+			grid-column: 4;
+			grid-row: 3;
+		}
+		&-grid {
+			grid-template-columns: repeat(4, 1fr);
+		}
+	}
+}

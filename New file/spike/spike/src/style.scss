@@ -1,0 +1,263 @@
+
+$base-size:45px; /* Scale Me ! */
+
+//Colors
+$icon-color:#e3f0f8;
+$eye-color:#ffffff;
+$peak-color1:#fac532;
+$peak-color2:#eaab2f;
+$body-color1:#ed4a62;
+$body-color2:#ed484a;
+$wing-color:#c93c43;
+$tail-color:#ed4a62;
+$arrows-color:#4c5860;
+
+//Mixins 
+@mixin centering(){
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  -webkit-transform:translate(-50%,-50%);
+  -moz-transform:translate(-50%,-50%);
+}
+//////////////////////////////////////
+html,body{
+  height:100%;
+}
+body{
+  background:darken(#e3f0f8,5%);
+  overflow:hidden;
+  
+}
+  .bird-body{
+    animation: bounce .8s linear infinite;
+    width:$base-size * 2;
+    height:$base-size * 2;
+    background-image: linear-gradient(180deg,$body-color1 50%, $body-color2 50%);
+    border-radius:15%;
+    @include centering();
+    z-index:9999;
+   
+    
+
+    .beak{  
+      width: 0;
+      height: 0;
+      border-left: $base-size/2 solid $peak-color1;
+      border-top: $base-size/2 solid transparent;
+      position:absolute;
+      right:-$base-size/2;
+      top:$base-size/2;
+
+      &:after{
+        content:'';
+        display:block;
+        position:absolute;
+        left:-$base-size/2;
+        top:0;
+        width: 0;
+        height: 0;
+        border-left: $base-size/2 solid $peak-color2;
+        border-bottom: $base-size/2 solid transparent;
+      }
+    }
+    .eye{
+      width:$base-size/2;
+      height:$base-size/2;
+      background:$eye-color;
+      border-radius:100%;
+      position:absolute;
+      top:$base-size/3;
+      right:$base-size/4;
+      box-shadow:0 0 0 $base-size/9 #731f2e;
+      
+      &:before{
+        content:'';
+        display:block;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform:translate(-30%,-30%) rotate(-135deg);
+        -webkit-transform:translate(-30%,-30%) rotate(-145deg);;
+        border-radius: 50%;
+        border-right-color: transparent;
+        border-top-color: #1b131e;
+        border-bottom-color: #1b131e;
+        border-left-color:#1b131e;
+        border-width: $base-size/8;
+        border-style: solid;
+      }
+      
+      &:after{
+        content:'';
+        display:block;
+        width:$base-size/4;
+        height:$base-size/20;
+        background:#731f2e;
+        position:absolute;
+        bottom:50%;
+        transform:translateY(-50%);
+        right:-$base-size/4;
+      }
+    }
+    .tail{
+      width: 0;
+      height: 0;
+      border-right: $base-size/2 solid $tail-color;
+      border-bottom: $base-size/2 solid transparent;
+      position:absolute;
+      left:-$base-size/2;
+      top:$base-size/2;
+    }
+    .wing{
+      width:0;
+      height:0;
+      margin:0;
+      padding:0;
+      border-left: $base-size /1.1 solid darken($wing-color,5%);
+      border-bottom: $base-size /1.2 solid transparent;
+      position:absolute;
+      bottom:$base-size /6;
+      left:$base-size/3;
+      transform-origin: top center;
+      animation: wing .25s linear infinite;
+    }
+    .nevus{
+      width:$base-size * .15;
+      height:$base-size * .15;
+      background:#f089a6;
+      border-radius:50%;
+      position:absolute;
+      top:$base-size * .25;
+      left:$base-size * .3;
+      
+      &:after,&:before{
+        content:'';
+        display:block;
+        background:inherit;
+        border-radius:50%;
+        position:absolute;
+        
+      }
+      &:before{
+        width:$base-size * .05;
+        height:$base-size * .05;
+        left:$base-size * .25;
+      }
+      &:after{
+        width:$base-size * .1;
+        height:$base-size * .1;
+        top:$base-size * .2;
+        left:$base-size * .15;
+      }
+    }
+  }
+
+  // CSS Wing Animation
+  @keyframes wing{
+    0%{
+      transform:rotateX(0deg);
+    }
+    50%{
+      transform:rotateX(180deg);
+    }
+    100%{
+     transform:rotateX(0deg); 
+    }
+  }
+
+  // CSS Bounce Animation
+  @keyframes bounce{
+    0%{
+      top:50%;
+    }
+    25%{
+      top:52%;
+    }
+    50%{
+      top:50%;
+    }
+    75%{
+      top:48%;
+    }
+    100%{
+      top:50%;
+    } 
+  }
+.clouds{
+  width:100px;
+  height:100px;
+  border-radius:50%;
+  background:red;
+  position:absolute;
+  
+  &:after{
+    content:'';
+    display:block;
+    width:100px;
+    height:100px;
+    background:blue;
+    border-radius:50%;
+    position:absolute;
+    left:100%;
+  }
+}
+// Clouds
+.container-cloud{
+	height:0;
+	position: relative;
+	width:100%;
+	padding-top: 10%;
+}
+.svg-cloud01 {
+	width:100%;
+	height: 150%;
+	fill: #fff;
+	position: absolute;
+	top:0;
+	left:100%;
+	z-index:100;
+	overflow-x:hidden;
+-webkit-animation:drift 20s linear infinite ;
+-moz-animation: drift 20s linear infinite ;
+-o-animation: drift 20s linear infinite ;
+-ms-animation: drift 20s linear infinite ;
+animation:drift 20s linear infinite ;
+}
+.svg-cloud02 {
+	width:100%;
+	height:100%;
+	fill:#fff;
+	position:absolute;
+	top:100px;
+	left:100%;
+	z-index: 200;
+	overflow-x: hidden;
+-webkit-animation:drift 15s linear infinite ;
+-moz-animation: drift 15s linear infinite ;
+-o-animation: drift 15s linear infinite ;
+-ms-animation: drift 15s linear infinite ;
+animation:drift 15s linear infinite ;
+}
+/* Animation for the drifting clouds */
+@-webkit-keyframes drift {
+0% {opacity: 1;-webkit-transform: translateX(0);}
+100% {opacity: 1;-webkit-transform: translateX(-120%);}
+}
+@-moz-keyframes drift {
+0% {opacity: 1;-moz-transform: translateX(0);}
+100% {opacity: 1;-moz-transform: translateX(-120%);}
+}
+@-o-keyframes drift {
+0% {opacity: 1;-o-transform: translateX(0);}
+100% {opacity: 1;-o-transform: translateX(-120%);}
+}
+@-ms-keyframes drift {
+0% {opacity: 1;-ms-transform: translateX(0);}
+100% {opacity: 1;-ms-transform: translateX(-120%);}
+}
+@keyframes drift {
+	0% {opacity: 1;transform: translateX(0);}
+	100% {opacity: 1;transform: translateX(-120%);}
+}
